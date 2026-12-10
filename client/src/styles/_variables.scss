@@ -1,0 +1,17 @@
+$cor-madeira: #8b5a2b;
+$cor-madeira-escura: #5c3a1a;
+$cor-fundo: #fef3ee;
+$cor-texto: #2b2b2b;
+$cor-perigo: #c0392b;
+$raio: 8px;
+$espaco: 1rem;
+$breakpoint-md: 900px;
+$breakpoint-md-max: 899px;
+
+// Map: uma cor por estado de encomenda
+$estados: (
+    pendente: #b7950b,
+    em_producao: #2e86c1,
+    concluida: #239b56,
+    entregue: #7f8c8d,
+);

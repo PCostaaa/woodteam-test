@@ -1,0 +1,215 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: system-ui, sans-serif;
+    background: $cor-fundo;
+    color: $cor-texto;
+}
+
+.topo {
+  background: $cor-madeira-escura;
+  color: #fff;
+  padding: $espaco ($espaco * 2);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  h1 { margin: 0; font-size: 1.4rem; }
+
+  @include mobile {
+    padding: 0.75rem $espaco;
+    h1 { font-size: 1.15rem; }
+  }
+
+  &__nav {
+    display: flex;
+    gap: 0.5rem;
+    button {
+      background: transparent;
+      color: #fff;
+      border: 1px solid rgba(#fff, 0.4);
+      border-radius: $raio;
+      padding: 0.4rem 0.9rem;
+      cursor: pointer;
+      font: inherit;
+      font-size: 0.9rem;
+      &.ativo, &:hover { background: $cor-madeira; border-color: $cor-madeira; }
+    }
+  }
+
+  &__logo {
+    background: none;
+    border: 0;
+    padding: 0;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+  }
+}
+
+.layout {
+    display: grid;
+    gap: $espaco * 1.5;
+    padding: $espaco * 2;
+
+    @include mobile {
+        padding: $espaco;
+        gap: $espaco;
+    }
+
+    @include desktop {
+        grid-template-columns: 360px 1fr;
+        align-items: start;
+    }
+}
+
+.card {
+    @include card;
+    h2 { margin-top: 0; color: $cor-madeira-escura; }
+}
+
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: $espaco;
+
+    label { display: flex; flex-direction: column; gap: 0.25rem; font-weight: 600; }
+
+    input, select {
+        padding: 0.5rem;
+        border: 1px solid #ccc;
+        border-radius: $raio;
+        font: inherit;
+        font-size: 1rem;
+        min-width: 0;
+        &:focus { outline: 2px solid $cor-madeira; border-color: transparent; }
+    }
+
+    fieldset {
+        border: 1px solid #ddd;
+        border-radius: $raio;
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+        min-width: 0;
+    }
+
+    &__linha { display: grid; grid-template-columns: 1fr 90px; gap: 0.5rem; select, input { min-width: 0; width: 100%;; } }
+    &__erro { color: $cor-perigo; margin: 0; }
+}
+
+.btn {
+    background: $cor-madeira;
+    color: #fff;
+    border: 0;
+    padding: 0.6rem 1rem;
+    border-radius: $raio;
+    cursor: pointer;
+    font: inherit;
+
+    &:hover { background: $cor-madeira-escura; }
+    &:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    &--secundario {
+    background: transparent;
+    color: $cor-madeira;
+    border: 1px dashed $cor-madeira;
+    &:hover { background: $cor-fundo; }
+  }
+
+  &--perigo {
+    background: $cor-perigo;
+    padding: 0.3rem 0.6rem;
+    &:hover { background: #962d22; }
+  }
+}
+
+.estado {
+    border: 0;
+    border-radius: 999px;
+    padding: 0.25rem 0.6rem;
+    color: #fff;
+    font-weight: 600;
+
+    // GERA .ESTADO--PENDENTE, .ESTADO--EM_PRODUCAO, ...
+    @each $nome, $cor in $estados {
+        &--#{$nome} { background: $cor; }
+    }
+}
+
+.tabela-scroll {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.tabela {
+    width: 100%;
+    border-collapse: collapse;
+    th, td { text-align: left; padding: 0.6rem; border-bottom: 1px solid #eee; }
+    th { font-size: 0.85rem; text-transform: uppercase; color: #777; }
+    tbody { tr:hover { background: $cor-fundo; } }
+}
+
+.tabela--cards {
+    @include mobile {
+        thead { display: none; }
+        tbody, tr, td { display: block; width: 100%; }
+        tr {
+            border: 1px solid #e0e0e0;
+            border-radius: $raio;
+            padding: 0.75rem;
+            margin-bottom: 0.75rem;
+            &:hover { background: $cor-fundo; }
+        }
+        td {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.3rem 0;
+            border: 0;
+            &::before {
+                content: attr(data-label);
+                font-weight: 600;
+                color: #777;
+                font-size: 0.8rem;
+                text-transform: uppercase;
+                margin-right: 0.5rem;
+                flex-shrink: 0;
+            }
+            &:last-child { margin-top: 0.4rem; }
+        }
+    }
+}
+
+.lista__topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+.lista__total { text-align: right; margin-bottom: 0; }
+
+.link {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: $cor-madeira;
+  font: inherit;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.detalhe {
+  margin-top: $espaco * 1.5;
+  padding-top: $espaco;
+  border-top: 2px solid $cor-fundo;
+  h3 { margin: 0; }
+}

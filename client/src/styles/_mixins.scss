@@ -1,0 +1,24 @@
+@use 'variables' as *;
+
+@mixin card {
+    background: #fff;
+    border-radius: $raio;
+    padding: $espaco * 1.5;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+
+    @media (max-width: $breakpoint-md-max) {
+        padding: $espaco;
+    }
+}
+
+@mixin desktop {
+    @media (min-width: $breakpoint-md) {
+        @content;
+    }
+}
+
+@mixin mobile {
+    @media (max-width: $breakpoint-md-max) {
+        @content;
+    }
+}
